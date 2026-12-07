@@ -1,3 +1,4 @@
+# Режим http. ${MAIN_DOMAIN}, ${PARTNERS_DOMAIN} и ${MOREADS_DOMAIN} подставляются из env при старте.
 # Режим http. ${MAIN_DOMAIN}, ${PARTNERS_DOMAIN} и ${ADMIN_DOMAIN} подставляются из env при старте.
 
 server {
@@ -28,11 +29,13 @@ server {
 
 server {
   listen 80;
+  server_name ${MOREADS_DOMAIN};
   server_name ${ADMIN_DOMAIN};
 
   include /etc/nginx/snippets/acme.conf;
 
   location / {
+    set $upstream http://moreads:80;
     set $upstream http://admin:80;
     include /etc/nginx/snippets/proxy.conf;
     proxy_pass $upstream;
