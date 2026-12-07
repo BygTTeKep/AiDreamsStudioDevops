@@ -2,6 +2,7 @@
 #   MAIN_DOMAIN     → front:80    (AiDreamsStudioFront)
 #   PARTNERS_DOMAIN → partners:80 (AiDreamsStudioPartners)
 #   MOREADS_DOMAIN  → moreads:80  (AiDreamsStudioMoreADS)
+#   ADMIN_DOMAIN    → admin:80    (AiDreamsStudioAdmin)
 # /api проксируют на бэкенд сами фронты, их nginx остаётся как есть.
 #
 # Порядок запуска: AiDreamsStudio (--profile app) → фронты → этот файл.
@@ -25,6 +26,7 @@ services:
       # envsubst образа подставляет только переменные из окружения контейнера,
       # поэтому новый домен обязан быть здесь, иначе в конфиг попадёт литерал ${MOREADS_DOMAIN}
       MOREADS_DOMAIN: ${MOREADS_DOMAIN:-moreads.aidreamsstudio.ru}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:-admin.aidreamsstudio.ru}
     volumes:
       # *.conf.template → /etc/nginx/conf.d/*.conf через envsubst при старте контейнера;
       # NGINX_MODE=http — без TLS (сейчас), https — когда появятся сертификаты
