@@ -1,12 +1,10 @@
-# Режим https. ${MAIN_DOMAIN}, ${PARTNERS_DOMAIN} и ${MOREADS_DOMAIN} подставляются из env при старте.
-# Режим https. ${MAIN_DOMAIN}, ${PARTNERS_DOMAIN} и ${ADMIN_DOMAIN} подставляются из env при старте.
+# Режим https. ${MAIN_DOMAIN}, ${PARTNERS_DOMAIN}, ${MOREADS_DOMAIN} и ${ADMIN_DOMAIN} подставляются из env при старте.
 # Сертификаты: /etc/letsencrypt/live/<домен>/{fullchain,privkey}.pem (папка certs/ проекта).
 
 # ---------- редирект http → https ----------
 server {
   listen 80;
-  server_name ${MAIN_DOMAIN} www.${MAIN_DOMAIN} ${PARTNERS_DOMAIN} ${MOREADS_DOMAIN};
-  server_name ${MAIN_DOMAIN} www.${MAIN_DOMAIN} ${PARTNERS_DOMAIN} ${ADMIN_DOMAIN};
+  server_name ${MAIN_DOMAIN} www.${MAIN_DOMAIN} ${PARTNERS_DOMAIN} ${MOREADS_DOMAIN} ${ADMIN_DOMAIN};
 
   include /etc/nginx/snippets/acme.conf;
   location / { return 301 https://$host$request_uri; }
@@ -70,6 +68,11 @@ server {
 
   location / {
     set $upstream http://moreads:80;
+    include /etc/nginx/snippets/proxy.conf;
+    proxy_pass $upstream;
+  }
+}
+
 # ---------- админка ----------
 server {
   listen 443 ssl;

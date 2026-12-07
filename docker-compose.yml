@@ -24,7 +24,7 @@ services:
       MAIN_DOMAIN: ${MAIN_DOMAIN:-aidreamsstudio.ru}
       PARTNERS_DOMAIN: ${PARTNERS_DOMAIN:-partners.aidreamsstudio.ru}
       # envsubst образа подставляет только переменные из окружения контейнера,
-      # поэтому новый домен обязан быть здесь, иначе в конфиг попадёт литерал ${MOREADS_DOMAIN}
+      # поэтому каждый домен обязан быть в этом списке, иначе в конфиг попадёт литерал ${..._DOMAIN}
       MOREADS_DOMAIN: ${MOREADS_DOMAIN:-moreads.aidreamsstudio.ru}
       ADMIN_DOMAIN: ${ADMIN_DOMAIN:-admin.aidreamsstudio.ru}
     volumes:
